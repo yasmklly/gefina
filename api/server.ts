@@ -11,6 +11,8 @@ app.get('/api/health', (_request, response) => {
 
 app.use('/api/invoices', invoiceRouter);
 
+app.use(express.static('../web/dist'));
+
 app.use((_request, response) => {
   response.status(404).json({
     error: {
@@ -20,4 +22,4 @@ app.use((_request, response) => {
   });
 }); //permite criar um intermediário que vai executar algo em algum momento (middler). parece com if/else
 
-app.listen(3000); // escutar a porta 3000
+app.listen(process.env.PORT); // escutar a porta 3000 que está no .env
