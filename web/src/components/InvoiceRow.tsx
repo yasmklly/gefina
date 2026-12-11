@@ -1,5 +1,5 @@
 
-import type { Invoice } from './invoiceType.tsx';
+import type { Invoice } from '../types/invoiceType.tsx';
 
 interface InvoiceRowProps {
   data: Invoice;
